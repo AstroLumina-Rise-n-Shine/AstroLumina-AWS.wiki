@@ -1,6 +1,6 @@
 # Lab 11 — HTTP entry point with an ALB
 
-> Source: [`labs/11-alb-ingress/README.md`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/labs/11-alb-ingress/README.md) · Index: [[Labs]] · Setup: [[Getting-Started]]
+Index: [[Labs]] · Setup: [[Getting-Started]]
 
 An Application Load Balancer (ALB) is the standard front door for HTTP
 traffic in AWS: it accepts requests on one public DNS name, checks the

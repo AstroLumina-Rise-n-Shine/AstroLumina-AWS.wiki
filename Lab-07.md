@@ -1,6 +1,6 @@
 # Lab 07 — Managed database (RDS Postgres)
 
-> Source: [`labs/07-rds/README.md`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/labs/07-rds/README.md) · Index: [[Labs]] · Setup: [[Getting-Started]]
+Index: [[Labs]] · Setup: [[Getting-Started]]
 
 A private managed Postgres: two private subnets form the DB subnet group, a
 security group admits port 5432 only from the lab VPC, and Floci boots the

@@ -1,6 +1,6 @@
 # Lab 05 — Compute instance (EC2)
 
-> Source: [`labs/05-ec2/README.md`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/labs/05-ec2/README.md) · Index: [[Labs]] · Setup: [[Getting-Started]]
+Index: [[Labs]] · Setup: [[Getting-Started]]
 
 Launch your first "server": a tiny EC2 instance running Ubuntu, placed in a
 fresh public subnet and gated by a security group. On Floci the instance is

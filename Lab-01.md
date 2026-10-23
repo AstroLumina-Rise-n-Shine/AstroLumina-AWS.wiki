@@ -1,6 +1,6 @@
 # Lab 01 — Object storage (S3)
 
-> Source: [`labs/01-s3/README.md`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/labs/01-s3/README.md) · Index: [[Labs]] · Setup: [[Getting-Started]]
+Index: [[Labs]] · Setup: [[Getting-Started]]
 
 Your first piece of real infrastructure through Terraform: an S3 bucket with
 versioning and encryption enabled, plus one object uploaded into it.
@@ -38,7 +38,7 @@ aws s3 ls
 aws s3 cp s3://astrolumina-learning-s3-data/hello.txt -
 ```
 
-The [Floci Dash](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/docs/05-floci-consoles.md)
+The [[Floci-Consoles|Floci Dash]]
 dashboard at `http://localhost:8080` shows the bucket and object too.
 
 ## Destroy

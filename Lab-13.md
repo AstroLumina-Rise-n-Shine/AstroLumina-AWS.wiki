@@ -1,6 +1,6 @@
 # Lab 13 — Site-to-site VPN
 
-> Source: [`labs/13-vpn/README.md`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/labs/13-vpn/README.md) · Index: [[Labs]] · Setup: [[Getting-Started]]
+Index: [[Labs]] · Setup: [[Getting-Started]]
 
 > ⚠️ **PLAN-ONLY LAB ON FLOCI**: the Floci emulator does not implement the
 > site-to-site VPN APIs yet (`CreateCustomerGateway`, `CreateVpnGateway` and

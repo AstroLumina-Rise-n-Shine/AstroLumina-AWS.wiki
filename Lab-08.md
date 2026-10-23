@@ -1,6 +1,6 @@
 # Lab 08 — Containers without servers (ECS Fargate)
 
-> Source: [`labs/08-ecs-fargate/README.md`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/labs/08-ecs-fargate/README.md) · Index: [[Labs]] · Setup: [[Getting-Started]]
+Index: [[Labs]] · Setup: [[Getting-Started]]
 
 Fargate means "a container, no EC2 to manage": define CPU/memory, an image
 and a network, and ECS keeps one task running. Floci executes the task as a

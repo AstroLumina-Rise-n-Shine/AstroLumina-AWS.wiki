@@ -6,7 +6,7 @@
 > merge, treat every *repo-specific* block on this page as the planned
 > design. The general mechanics below are standard EKS + Cluster Autoscaler
 > behavior. Baseline lab: [[Lab-09]] · Mental model:
-> [docs/04-eks-clusters.md](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/docs/04-eks-clusters.md)
+> Related guide: [[EKS-Clusters]]
 
 ## Where autoscaling happens: two layers
 
@@ -101,7 +101,7 @@ flowchart TD
 
 - The whole learning track teaches the **managed node group** model: you
   declare `instance_types` + desired/min/max and EKS owns the AMI,
-  bootstrap and rolling updates ([docs/04](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/docs/04-eks-clusters.md)).
+  bootstrap and rolling updates ([[EKS-Clusters]]).
   The Cluster Autoscaler retrofits **onto that existing model** with two
   additive pieces (IRSA role + Helm chart) rather than replacing it.
 - Karpenter is a different provisioning architecture: it bypasses managed
@@ -110,7 +110,7 @@ flowchart TD
   story this repo is built to teach — a much bigger change with no benefit
   for the learning goal.
 - The real AstroLumina platform runs on **RKE2 VMs in KVM**, not EKS
-  ([docs/04](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/docs/04-eks-clusters.md));
+  ([[EKS-Clusters]]);
   EKS here is the learning track, so the smallest correct autoscaling
   pattern (CA via IRSA) is preferred over introducing a second node
   lifecycle system.

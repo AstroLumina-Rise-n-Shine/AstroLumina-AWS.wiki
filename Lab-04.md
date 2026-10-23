@@ -1,6 +1,6 @@
 # Lab 04 — VPC from scratch
 
-> Source: [`labs/04-vpc-network/README.md`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/labs/04-vpc-network/README.md) · Index: [[Labs]] · Setup: [[Getting-Started]]
+Index: [[Labs]] · Setup: [[Getting-Started]]
 
 Build the networking backbone every other lab stands on: a VPC with an
 internet gateway, layered into two public and two private subnets across two

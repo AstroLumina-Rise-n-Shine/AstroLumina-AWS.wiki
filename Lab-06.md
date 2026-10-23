@@ -1,6 +1,6 @@
 # Lab 06 — Serverless function (Lambda)
 
-> Source: [`labs/06-lambda/README.md`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/labs/06-lambda/README.md) · Index: [[Labs]] · Setup: [[Getting-Started]]
+Index: [[Labs]] · Setup: [[Getting-Started]]
 
 A minimal Lambda lab: package a one-file Python handler with the archive
 provider, wire up an execution role, and deploy it as

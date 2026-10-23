@@ -1,6 +1,6 @@
 # Lab 12 — Account security baseline
 
-> Source: [`labs/12-security/README.md`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/labs/12-security/README.md) · Index: [[Labs]] · Setup: [[Getting-Started]]
+Index: [[Labs]] · Setup: [[Getting-Started]]
 
 A production AWS account ships with hygiene: encryption keys you control,
 threat detection, a security postures service and an audit trail of every

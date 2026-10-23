@@ -1,6 +1,6 @@
 # Lab 09 — Kubernetes control plane (EKS)
 
-> Source: [`labs/09-eks/README.md`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/labs/09-eks/README.md) · Index: [[Labs]] · Setup: [[Getting-Started]] · Deeper dive: [[EKS-Autoscaling]]
+Index: [[Labs]] · Setup: [[Getting-Started]] · Deeper dive: [[EKS-Autoscaling]]
 
 The heaviest lab in the series: EKS provisions a managed Kubernetes control
 plane plus a one-node managed node group, and Floci runs it as a real k3s

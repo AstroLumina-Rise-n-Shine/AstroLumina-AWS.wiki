@@ -1,15 +1,14 @@
 # Getting started with the AWS labs
 
-Everything below is sourced from the repo README and the
-[`docs/`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/tree/main/docs)
-guides. Start here, then head to [[Labs]] to pick a lab.
+This page summarizes the setup. The detailed installation and configuration
+guides are linked from [[Home]]. Start here, then head to [[Labs]] to pick a lab.
 
 ## Prerequisites
 
 | Tool | Why | Install guide |
 | --- | --- | --- |
-| **Terraform >= 1.6** | applies and destroys every lab | [docs/01-terraform-install.md](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/docs/01-terraform-install.md) (HashiCorp APT repo on Ubuntu; the guide is verified with Terraform v1.15.0) |
-| **AWS CLI v2** | the verification commands in every lab (the distro `aws` package is v1 — never use it) | [docs/02-floci-aws-cli.md](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/docs/02-floci-aws-cli.md) (verified with aws-cli 2.37.10) |
+| **Terraform >= 1.6** | applies and destroys every lab | [[Terraform-Install|Terraform installation guide]] (HashiCorp APT repo on Ubuntu; the guide is verified with Terraform v1.15.0) |
+| **AWS CLI v2** | the verification commands in every lab (the distro `aws` package is v1 — never use it) | [[Floci-AWS-CLI|Floci and AWS CLI installation guide]] (verified with aws-cli 2.37.10) |
 | **Docker** | Floci runs the emulated services and the heavier lab resources — RDS, Lambda, ECS, EKS, EC2 — as real local containers | `docker info` should succeed |
 | **Floci** | the local AWS emulator (`floci start`) | `curl -fsSL https://floci.io/install.sh \| sh`, then `floci start`, `floci status` |
 
@@ -35,8 +34,7 @@ is needed for emulator work.
 ## How Terraform talks to Floci
 
 The AWS provider assumes real AWS by default, so every lab's provider block
-redirects or disables exactly the calls that would fail on a laptop ([source:
-docs/03](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/docs/03-terraform-floci.md)):
+redirects or disables exactly the calls that would fail on a laptop ([[Terraform-Floci|provider wiring guide]]):
 
 ```hcl
 provider "aws" {
@@ -95,7 +93,7 @@ floci stop
 Floci ships a minimal built-in console at `http://localhost:4566/_floci/ui`.
 For an AWS-console-style UI, run **Floci Dash** (a community image, not an
 official Floci release) next to it — full run command in
-[docs/05-floci-consoles.md](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/docs/05-floci-consoles.md).
+[[Floci-Consoles|Floci console guide]].
 It listens on **http://localhost:8080**; sign in with the emulator
 credentials (`test` / `test`). Every lab page links the relevant dashboard
 view.

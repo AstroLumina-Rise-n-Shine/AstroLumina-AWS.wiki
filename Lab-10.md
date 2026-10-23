@@ -1,6 +1,6 @@
 # Lab 10 — DNS with Route 53
 
-> Source: [`labs/10-route53-dns/README.md`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/labs/10-route53-dns/README.md) · Index: [[Labs]] · Setup: [[Getting-Started]]
+Index: [[Labs]] · Setup: [[Getting-Started]]
 
 Route 53 is AWS's managed DNS service: it stores hosted zones (domains) and
 the record sets under them. In this lab you create one public hosted zone,

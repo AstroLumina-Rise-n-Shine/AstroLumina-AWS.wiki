@@ -1,6 +1,6 @@
 # Lab 02 — NoSQL table (DynamoDB)
 
-> Source: [`labs/02-dynamodb/README.md`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/labs/02-dynamodb/README.md) · Index: [[Labs]] · Setup: [[Getting-Started]]
+Index: [[Labs]] · Setup: [[Getting-Started]]
 
 Stand up a DynamoDB table with a composite key — a string partition key `pk`
 plus a numeric sort key `sk` — billed on-demand, and seed two items into it

@@ -1,6 +1,6 @@
 # Lab 14 — Budget alerts
 
-> Source: [`labs/14-budgets-cost/README.md`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/labs/14-budgets-cost/README.md) · Index: [[Labs]] · Setup: [[Getting-Started]]
+Index: [[Labs]] · Setup: [[Getting-Started]]
 
 Cloud costs are nobody's problem until they're everyone's problem. AWS
 Budgets tracks spend (or usage) against a limit you set and fires

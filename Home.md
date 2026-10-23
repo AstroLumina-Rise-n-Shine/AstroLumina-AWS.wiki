@@ -27,9 +27,9 @@ real AWS: zero.
 
 | Page | What it covers |
 | --- | --- |
-| [[Getting-Started]] | Prerequisites (Terraform, Floci, AWS CLI, Docker), provider wiring, first apply, CLI environment |
+| [[Getting-Started]] | Prerequisites, provider wiring, first apply, and CLI environment |
 | [[Labs]] | The full lab index and the lab/module dependency graph |
-| [[Lab-01]] … [[Lab-15]] | One page per lab, derived from each `labs/*/README.md` |
+| [[Lab-01]] … [[Lab-15]] | One page per lab with learning objectives, run steps, verification, and cleanup |
 | [[EKS-Autoscaling]] | Cluster Autoscaler on EKS via IRSA, HPA vs CA, node group sizing (in-flight PR — see page) |
 | [[Redis]] | The planned `labs/16-elasticache-redis` lab and `aws_elasticache_redis` module (**pending** until the Library/lab PRs merge) |
 
@@ -68,21 +68,21 @@ aws sts get-caller-identity   # Account: 111111111111
 
 Labs deploy against a fixed, two-account back story (Floci identifies an
 account by the access key: a 12-digit key *is* the account ID). These are
-documented emulator dummies from the repo README — never reuse them
-anywhere else, on Floci or beyond.
+documented emulator dummies — never reuse them anywhere else, on Floci or
+beyond.
 
 - **Account A** — `111111111111`, access key `111111111111` — where most
   labs deploy.
 - **Account B** — `222222222222`, access key `222222222222` — exists only
   for [[Lab-15]] (cross-account IAM role assumption).
 
-## Guides in the repo (`docs/`)
+## Detailed setup guides
 
-- [01 — Terraform install](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/docs/01-terraform-install.md) (Ubuntu 24.04, HashiCorp APT repo)
-- [02 — Floci + AWS CLI](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/docs/02-floci-aws-cli.md) (verified with Floci 0.2.3, aws-cli 2.37.10)
-- [03 — Terraform ↔ Floci wiring](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/docs/03-terraform-floci.md) (the provider block, line by line)
-- [04 — EKS clusters](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/docs/04-eks-clusters.md) (mental model; also summarized with the autoscaling story in [[EKS-Autoscaling]])
-- [05 — Floci web consoles](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/docs/05-floci-consoles.md) (Floci Dash at `http://localhost:8080`)
+- [[Terraform-Install]] — Ubuntu 24.04, HashiCorp APT repository
+- [[Floci-AWS-CLI]] — Floci 0.2.3 and AWS CLI 2.37.10
+- [[Terraform-Floci]] — provider configuration, line by line
+- [[EKS-Clusters]] — EKS cluster and node-group concepts; see also [[EKS-Autoscaling]]
+- [[Floci-Consoles]] — Floci Dash at `http://localhost:8080`
 
 ## CI and local validation
 

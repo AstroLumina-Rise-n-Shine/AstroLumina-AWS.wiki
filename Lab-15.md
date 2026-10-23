@@ -1,6 +1,6 @@
 # Lab 15 — Cross-account access (assume-role, the interview classic)
 
-> Source: [`labs/15-cross-account/README.md`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/labs/15-cross-account/README.md) · Index: [[Labs]] · Setup: [[Getting-Started]]
+Index: [[Labs]] · Setup: [[Getting-Started]]
 
 One of the most common AWS architecture questions: *how does an application
 in account B read data owned by account A?* Answer: account A defines an IAM

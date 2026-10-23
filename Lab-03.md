@@ -1,6 +1,6 @@
 # Lab 03 — Roles, users, policies (IAM)
 
-> Source: [`labs/03-iam/README.md`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-AWS/blob/main/labs/03-iam/README.md) · Index: [[Labs]] · Setup: [[Getting-Started]]
+Index: [[Labs]] · Setup: [[Getting-Started]]
 
 Build the two halves of IAM: an execution **role** trusted by the Lambda
 service, and a programmatic **user** with a generated access key. Both get
