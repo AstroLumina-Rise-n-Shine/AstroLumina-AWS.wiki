@@ -25,7 +25,7 @@ pinned to release tag `1.0.5`. Setup: [[Getting-Started]].
 | 13 | `labs/13-vpn` | Site-to-site VPN | **Plan-only on Floci** (the VPN APIs return `UnsupportedOperation`) — study the plan, apply on real AWS | [[Lab-13]] |
 | 14 | `labs/14-budgets-cost` | Cost | Budget module with thresholds, SNS notifications, `aws budgets describe-budgets` | [[Lab-14]] |
 | 15 | `labs/15-cross-account` | Cross-account access | Two-account model, trust policy + external id, assuming a role in account A from account B | [[Lab-15]] |
-| 16 | `labs/16-elasticache-redis` | Managed cache | ElastiCache Redis via `aws_elasticache_redis` (Library 1.0.5) | [[Redis]] |
+| 16 | `labs/16-elasticache-redis` | Managed cache | ElastiCache Redis via the new Library module | [[Lab-16]] |
 
 ## Lab → Library module dependency graph
 
@@ -80,7 +80,7 @@ graph LR
     L14["Lab 14 Budgets"] --> BUD
     L15["Lab 15 Cross-account"] --> S3
     L15 --> XACC
-    L16["Lab 16 Redis (shipped, 1.0.5)"] --> NET
+    L16["Lab 16 Redis"] --> NET
     L16 --> REDIS
 
     L09 -. "KMS key from the security-baseline module" .-> SEC
@@ -112,8 +112,7 @@ cross-references):
   Fargate tasks (`target_type = "ip"`).
 - **Lab 10 → Lab 11:** the Route 53 A records can point at a real ALB by
   DNS name.
-- **Lab 16 (shipped):** Redis lab composes `aws_network` and the
-  `aws_elasticache_redis` module (Library 1.0.5) — see [[Redis]].
+
 
 ## The networking footprint
 

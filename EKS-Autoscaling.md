@@ -120,4 +120,4 @@ flowchart TD
 - [ ] Library `aws_eks`: `enable_cluster_autoscaler` (default `false`), OIDC provider, IRSA role, cluster-tag-scoped policy, `cluster_autoscaler_role_arn` output, ASG auto-discovery tags
 - [ ] Lab 09/autoscaler: Helm values + README example, **no deploy**
 - [ ] Module `ref` bump in the labs only after the Library tag exists (CI fails otherwise)
-- [ ] Redis and EKS-PR sequencing noted in [[Redis]]
+- [ ] Redis and EKS-PR sequencing noted in [[Lab-16]]

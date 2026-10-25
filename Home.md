@@ -29,9 +29,8 @@ real AWS: zero.
 | --- | --- |
 | [[Getting-Started]] | Prerequisites, provider wiring, first apply, and CLI environment |
 | [[Labs]] | The full lab index and the lab/module dependency graph |
-| [[Lab-01]] … [[Lab-15]] | One page per lab with learning objectives, run steps, verification, and cleanup |
+| [[Lab-01]] … [[Lab-16]] | One page per lab with learning objectives, run steps, verification, and cleanup |
 | [[EKS-Autoscaling]] | Cluster Autoscaler on EKS via IRSA, HPA vs CA, node group sizing (in-flight PR — see page) |
-| [[Redis]] | The planned `labs/16-elasticache-redis` lab and `aws_elasticache_redis` module (**pending** until the Library/lab PRs merge) |
 
 Related repositories:
 
