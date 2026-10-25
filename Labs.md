@@ -1,10 +1,10 @@
 # Labs index
 
-Sixteen hands-on labs (one pending) built on the Floci local AWS emulator.
+Sixteen hands-on labs built on the Floci local AWS emulator.
 Each is a self-contained Terraform configuration in `labs/<nn>-<topic>/`
 that composes modules from
 [AstroLumina-Terraform-Library](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-Terraform-Library)
-pinned to release tag `1.0.4`. Setup: [[Getting-Started]].
+pinned to release tag `1.0.5`. Setup: [[Getting-Started]].
 
 ## The labs
 
@@ -25,19 +25,19 @@ pinned to release tag `1.0.4`. Setup: [[Getting-Started]].
 | 13 | `labs/13-vpn` | Site-to-site VPN | **Plan-only on Floci** (the VPN APIs return `UnsupportedOperation`) — study the plan, apply on real AWS | [[Lab-13]] |
 | 14 | `labs/14-budgets-cost` | Cost | Budget module with thresholds, SNS notifications, `aws budgets describe-budgets` | [[Lab-14]] |
 | 15 | `labs/15-cross-account` | Cross-account access | Two-account model, trust policy + external id, assuming a role in account A from account B | [[Lab-15]] |
-| 16 | `labs/16-elasticache-redis` | Managed cache | ElastiCache Redis via the new Library module | [[Redis]] — **pending**, see that page |
+| 16 | `labs/16-elasticache-redis` | Managed cache | ElastiCache Redis via `aws_elasticache_redis` (Library 1.0.5) | [[Redis]] |
 
 ## Lab → Library module dependency graph
 
 Every lab calls Library modules over `git::` sources pinned to the
-Library release tag `1.0.4`; a Library change must be merged, released and
+Library release tag `1.0.5`; a Library change must be merged, released and
 its `ref` bumped here before CI sees it. Several labs also build on each
 other's patterns (dashed arrows, all documented in the lab READMEs' "Try
 next" cross-references).
 
 ```mermaid
 graph LR
-    subgraph LIB["AstroLumina-Terraform-Library (tag 1.0.4)"]
+    subgraph LIB["AstroLumina-Terraform-Library (tag 1.0.5)"]
         S3[aws_s3_bucket]
         DDB[aws_dynamodb_table]
         IAMR[aws_iam_role]
@@ -54,7 +54,7 @@ graph LR
         VPN[aws_vpn]
         BUD[aws_budget]
         XACC[aws_cross_account_role]
-        REDIS["aws_elasticache_redis (pending)"]
+        REDIS["aws_elasticache_redis (1.0.5)"]
     end
 
     L01["Lab 01 S3"] --> S3
@@ -80,8 +80,8 @@ graph LR
     L14["Lab 14 Budgets"] --> BUD
     L15["Lab 15 Cross-account"] --> S3
     L15 --> XACC
-    L16["Lab 16 Redis (pending)"] -.-> NET
-    L16 -.-> REDIS
+    L16["Lab 16 Redis (shipped, 1.0.5)"] --> NET
+    L16 --> REDIS
 
     L09 -. "KMS key from the security-baseline module" .-> SEC
     L06 -. "pairable with Lab 03's role" .-> L03
@@ -112,8 +112,8 @@ cross-references):
   Fargate tasks (`target_type = "ip"`).
 - **Lab 10 → Lab 11:** the Route 53 A records can point at a real ALB by
   DNS name.
-- **Lab 16 (pending):** the planned Redis lab composes `aws_network` and the
-  new `aws_elasticache_redis` module — see [[Redis]].
+- **Lab 16 (shipped):** Redis lab composes `aws_network` and the
+  `aws_elasticache_redis` module (Library 1.0.5) — see [[Redis]].
 
 ## The networking footprint
 

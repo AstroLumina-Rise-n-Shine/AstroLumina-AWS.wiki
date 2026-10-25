@@ -1,69 +1,95 @@
-# Pending lab: `labs/16-elasticache-redis` (and the `aws_elasticache_redis` module)
+# Lab 16 — ElastiCache (single-node Redis) with `aws_elasticache_redis`
 
-> ⚠️ **Status: PENDING.** The Library module
-> (`AstroLumina-Terraform-Library/modules/aws_elasticache_redis`) and the lab
-> (`AstroLumina-AWS/labs/16-elasticache-redis`) are being added through
-> separate PRs (Library first, then the lab after the new tag exists).
-> Nothing below exists in the repositories yet — this page documents the
-> **planned** design and stays pending until those PRs merge. Once merged,
-> remove this banner and update [[Labs]].
+Index: [[Labs]] · Library module:
+[`AstroLumina-Terraform-Library/modules/aws_elasticache_redis`](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-Terraform-Library) (released at tag **1.0.5**).
 
-## The planned pieces
+Status: **SHIPPED.** The Library module (`aws_elasticache_redis`) and the lab
+(`labs/16-elasticache-redis`) both exist in the repositories and consume
+Library **1.0.5**. The `PENDING` banner that used to live here was stale —
+the Library PR it waited on (tag **1.0.5**, `feat: add ElastiCache Redis
+module and EKS autoscaler IRSA`) has merged — and is removed below.
 
-1. **Library module `aws_elasticache_redis`** (in
-   [AstroLumina-Terraform-Library](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-Terraform-Library),
-   following the `aws_rds` module conventions):
-   - Inputs: `name`, `subnet_ids`, `security_group_ids` /
-     `create_security_group`, `environment` (no default — every caller must
-     consciously name its env), `node_type` (default `cache.t3.micro`),
-     `port` (6379), encryption flags (in transit / at rest, default true),
-     optional sensitive `auth_token`, `tags`.
-   - Outputs: endpoint, port, ARN, security group id.
-2. **Lab 16** in this repo (like every lab: one self-contained Terraform
-   configuration, for it to follow the same rhythm as [[Lab-01]]…[[Lab-15]]):
-   - Calls `aws_network` for the infrastructure and the new
-     `aws_elasticache_redis` for the cache.
-   - Documents **Floci support/limitations** for the ElastiCache APIs —
-     exact emulator behavior will be stated in the lab README (source gap
-     until the PR merges).
+## What the module creates
+
+Single-node managed Redis, created through the ElastiCache **replication
+group** API (not the bare cache-cluster API), so the same resource can grow
+into a real replica set later without changing its type:
+
+- `aws_elasticache_subnet_group` — cache subnet group over the caller's
+  subnets.
+- optional `aws_security_group` — starts with **no ingress rules**; port 6379
+  is opened only via `allowed_cidr_blocks` / `allowed_security_group_ids`.
+  Empty `egress` on purpose (a cache never dials out).
+- optional `aws_elasticache_parameter_group` — pins `redis7` to `engine_version`
+  (redis `7.1` by default).
+- `aws_elasticache_replication_group` — `engine=redis`, 1 node, no automatic
+  failover / no Multi-AZ (they need ≥ 2 nodes), encryption free-of-choice:
+
+| Feature | Default | Notes |
+|---|---|---|
+| node type | `cache.t3.micro` | |
+| engine version | `7.1` | `redis7` family |
+| port | `6379` | |
+| at-rest encryption | on | AWS-managed KMS by default, or `kms_key_id` |
+| transit (TLS) encryption | on | |
+| AUTH token | none | sensitive; only allowed when TLS is on, 16–128 chars |
+| daily snapshots | 1 day | `0` disables them |
+
+Caller-supplied tags are merged in, `Environment` always comes from
+`var.environment` (no default — every caller must name its env consciously).
+
+## Lab wiring (`labs/16-elasticache-redis`)
+
+Two modules over the Library's `git::` sources pinned to `ref=1.0.5`:
+
+1. `aws_network` → two **private** subnets in different AZs (`us-east-1a`,
+   `us-east-1b`); no public subnets (caches must never be internet-facing).
+   VPC CIDR `10.47.0.0/16`.
+2. `aws_elasticache_redis` → node `cache.t3.micro`, port `6379`, security
+   group created, ingress limited to the lab VPC (`10.47.0.0/16`), at-rest
+   + in-transit encryption left at the defaults (both on).
+
+Outputs: primary/reader endpoints, port, replication group id/arn, security
+group id.
 
 ## Deliberate scope: no Kubernetes integration
 
-This is a constraint of the organization plan, not an oversight: Redis lands
-as a **Terraform Library module plus this AWS lab only**. There is no
-Kubernetes or Helm wiring — applications do not learn to consume this cache
-from the cluster in this track. The platform's real workloads run on RKE2
-VMs (see the
-[Terraform wiki](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-Terraform/wiki)).
+Redis lands as a **Terraform Library module plus this AWS lab only**. There
+is no Kubernetes or Helm wiring — applications do not learn to consume this
+cache from the cluster in this track; the platform's real workloads run on
+RKE2 VMs (see the
+[Terraform wiki](https://github.com/AstroLumina-Rise-n-Shine/AstroLumina-Terraform/wiki).
 
-## Release sequencing (why the lab waits on the Library)
+## Release sequencing (now completed)
 
-Per the repo rule, labs consume Library modules over `git::` sources pinned
-to a release tag (`1.0.4` today), and CI fails if the pinned tag is missing.
-So the order is fixed:
+Labs consume Library modules over `git::` sources pinned to a release tag, and
+CI rejects a missing tag. The sequence that made this lab mergeable is done:
 
 ```mermaid
 graph LR
-    A["Library PR merges<br/>(module aws_elasticache_redis)"] --> B["Library auto-tagged release"]
-    B --> C["Lab 16 PR bumps module refs<br/>to the new tag"]
-    C --> D["labs CI: terraform fmt + validate<br/>(validates the new lab against the tag)"]
-    D --> E["Lab 16 live — this page's<br/>PENDING banner comes off"]
+    A["Library 1.0.5 merged<br/>(aws_elasticache_redis + EKS IRSA)"] --> B["Lab 16 bumps module refs<br/>to ref=1.0.5"]
+    B --> C["labs CI validates the lab"]
+    C --> D["Lab 16 live — PENDING banner removed"]
 ```
 
-The same sequencing governs the EKS autoscaler PRs — see
-[[EKS-Autoscaling]].
+## Floci notes
 
-## What is a "source gap" here
+- The provider is configured with dummy account `111111111111` and endpoints
+  that override only `elasticache` and `ec2` (`http://localhost:4566`);
+  apply runs against the emulator.
+- `cache.t3.micro` / the `redis7` family are usually accepted by Floci as
+  stored attributes, but verify ElastiCache-specific behavior against your
+  Floci version. If the replication-group plan is accepted but the Floci
+  data path errors, downgrade to plan/apply guidance and document it (the
+  same convention already used for [[Lab-13]]'s VPN).
 
-Until the Library PR merges, the following facts are **unknown** and are
-marked rather than guessed:
+## Still unknown / source gaps (marked, not guessed)
 
-- exact variable defaults beyond those fixed by the plan (e.g. final
-  encryption variable names),
-- the module's outputs beyond the planned endpoint / port / ARN / SG id,
-- whether Floci implements the ElastiCache (or the Redis-API surface) the
-  lab exercises — plan-only vs apply-able will be decided by the lab README,
-  as with [[Lab-13]]'s VPN precedent.
+- Whether the Floci emulation covers all of the replication-group attributes
+  (retry/recheck after running the lab — no invented numbers on this page).
+- Module outputs are at most `primary_endpoint_address`, `reader_endpoint_address`,
+  `configuration_endpoint_address` (null here), `port`, `security_group_id`,
+  `id`, `arn`; nothing else should be relied on without re-checking the module.
 
-No account IDs, ARNs, node types beyond the planned `cache.t3.micro`
-default, or endpoints are invented on this page.
+See also [[EKS-Autoscaling]] (same Library PR family) and the
+[[Labs]] dependency graph (Library tag `1.0.5`).
